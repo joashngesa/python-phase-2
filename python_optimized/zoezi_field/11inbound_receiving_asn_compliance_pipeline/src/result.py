@@ -14,25 +14,29 @@ def build_success_file_metrics(
     ✅ This modules processes metrics of successfully processd files ⌛
     """
 
+    if raw_count > 0:
+        execution_status = "success"
+
     if invalid_count > 0 and duplicate_count > 0:
-        processing_status = "completed with invalid & duplicates"
+        quality_status = "completed with invalid & duplicates"
 
     elif invalid_count > 0:
-        processing_status = "completed with invalids"
+        quality_status = "completed with invalids"
 
     elif duplicate_count > 0:
-        processing_status = "completed with duplicates"
+        quality_status = "completed with duplicates"
 
     elif raw_count > 0 and valid_count == 0:
-        processing_status = "completed with no valid"
+        quality_status = "completed with no valid"
 
     elif invalid_count == 0:
-        processing_status = "success"
+        quality_status = "success"
 
     return {
         "run_id": run_id,
         "file_name": file_name,
-        "status": processing_status,
+        "execution_status": execution_status,
+        "quality_status": quality_status,
         "raw_count": raw_count,
         "valid_count": valid_count,
         "invalid_count": invalid_count,
@@ -42,6 +46,7 @@ def build_success_file_metrics(
         "warehouse_digest_count": warehouse_digest_count,
         "error_type": None,
         "error_message": None,
+        "failed_stage": None,
         "duration": duration,
     }
 
@@ -49,8 +54,9 @@ def build_success_file_metrics(
 def build_failure_file_metrics(
     run_id: str,
     file_name: str,
-    processing_status: str,
+    execution_status: str,
     error: Exception,
+    stage: str,
     duration: float,
 ):
     """
@@ -60,15 +66,17 @@ def build_failure_file_metrics(
     return {
         "run_id": run_id,
         "file_name": file_name,
-        "status": processing_status,
-        "raw_count": 0,
-        "valid_count": 0,
-        "invalid_count": 0,
-        "duplicate_count": 0,
-        "transformed_count": 0,
-        "supplier_digest_count": 0,
-        "warehouse_digest_count": 0,
+        "execution_status": execution_status,
+        "quality_status": "N/A",
+        "raw_count": None,
+        "valid_count": None,
+        "invalid_count": None,
+        "duplicate_count": None,
+        "transformed_count": None,
+        "supplier_digest_count": None,
+        "warehouse_digest_count": None,
         "error_type": type(error).__name__,
         "error_message": str(error),
+        "failed_stage": stage,
         "duration": duration,
     }

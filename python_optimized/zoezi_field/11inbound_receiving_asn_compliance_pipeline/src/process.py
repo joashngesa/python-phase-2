@@ -20,7 +20,8 @@ from time import perf_counter
 import logging
 import json
 
-from src.read import read_json_file
+from src.read import read_json_file, EmptyFileError
+from src.structure import validate_file_structure, FileStructureError
 from src.convert import convert_data
 from src.invalid_valid import get_invalid_valid
 from src.duplicate import get_duplicates
@@ -48,8 +49,9 @@ def manage_file_failure(
     file_result = build_failure_file_metrics(
         run_id=run_id,
         file_name=file_path.name,
-        processing_status=status,
+        execution_status=status,
         error=error,
+        stage=stage,
         duration=duration,
     )
 
@@ -90,8 +92,11 @@ def process_one_file(file_path: str | Path, run_id: str) -> dict:
         stage = "Reading"
         raw = read_json_file(record_path)
 
+        stage = "Structure_validation"
+        data = validate_file_structure(raw, record_path)
+
         stage = "Converting"
-        converted = convert_data(raw)
+        converted = convert_data(data)
 
         stage = "Validation"
         invalid, valid = get_invalid_valid(converted)
@@ -193,11 +198,11 @@ def process_one_file(file_path: str | Path, run_id: str) -> dict:
 
         return file_result
 
-    except ValueError as error:
+    except EmptyFileError as error:
         return manage_file_failure(
             run_id=run_id,
             file_path=record_path,
-            status=f"Invalid value during {stage}",
+            status=f"empty file from source",
             error=error,
             stage=stage,
             file_start_time=file_start_time,
@@ -233,27 +238,18 @@ def process_one_file(file_path: str | Path, run_id: str) -> dict:
             file_start_time=file_start_time,
         )
 
-    except TypeError as error:
+    except FileStructureError as error:
         return manage_file_failure(
             run_id=run_id,
             file_path=record_path,
-            status=f"unexpected data type in {stage}",
+            status=f"unexpected data structure in {stage}",
             error=error,
             stage=stage,
             file_start_time=file_start_time,
         )
 
-    except Exception as error:
-        return manage_file_failure(
-            run_id=run_id,
-            file_path=record_path,
-            status=f"unexpected error during {stage}",
-            stage=stage,
-            file_start_time=file_start_time,
-        )
 
-
-def process_all_files(run_id: str) -> dict:
+def process_all_files(run_id: str) -> list[dict]:
     """
     -> function processes all files from scan module 🔎
     -> captures folder 📂 level errors🚩
@@ -264,6 +260,7 @@ def process_all_files(run_id: str) -> dict:
 
     try:
 
+        stage = "File_scanning"
         files = scan_folder(INPUT_DIR, FILE_PATTERN)
         logger.info(
             "Batch process initiated | run_id=%s | total_files=%d",
@@ -275,8 +272,9 @@ def process_all_files(run_id: str) -> dict:
         return build_failure_file_metrics(
             run_id=run_id,
             file_name="N/A",
-            processing_status="input folder access denied",
+            execution_status="input folder access denied",
             error=error,
+            stage=stage,
             duration=perf_counter() - batch_start_time,
         )
 
@@ -284,8 +282,9 @@ def process_all_files(run_id: str) -> dict:
         return build_failure_file_metrics(
             run_id=run_id,
             file_name="N/A",
-            processing_status="input directory not found",
+            execution_status="input directory not found",
             error=error,
+            stage=stage,
             duration=perf_counter() - batch_start_time,
         )
 
@@ -293,8 +292,9 @@ def process_all_files(run_id: str) -> dict:
         return build_failure_file_metrics(
             run_id=run_id,
             file_name="N/A",
-            processing_status="input path has no directory",
+            execution_status="input path has no directory",
             error=error,
+            stage=stage,
             duration=perf_counter() - batch_start_time,
         )
 
@@ -302,8 +302,9 @@ def process_all_files(run_id: str) -> dict:
         return build_failure_file_metrics(
             run_id=run_id,
             file_name="N/A",
-            processing_status=f"no matching files from the {FILE_PATTERN} pattern",
+            execution_status=f"no matching files from the {FILE_PATTERN} pattern",
             error=error,
+            stage=stage,
             duration=perf_counter() - batch_start_time,
         )
 

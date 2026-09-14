@@ -13,7 +13,7 @@ def scan_folder(raw_input_dir: Path, file_pattern: str) -> list[Path]:
         logger.error("Input directory absent | path=%s", raw_path)
         raise FileNotFoundError(f"input folder not found in {raw_path}")
 
-    if not raw_path.is_dir:
+    if not raw_path.is_dir():
         logger.error("Input path is not a directory | path=%s", raw_path)
         raise NotADirectoryError(f"{raw_path} is not a directory")
 

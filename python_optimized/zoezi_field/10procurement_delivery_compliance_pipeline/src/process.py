@@ -271,7 +271,7 @@ def process_one_file(record_path: str | Path, run_id: str) -> dict:
 
 def process_all_files(run_id: str):
     """
-    -> processes all files files from the scan module 🔎
+    -> processes all files from the scan module 🔎
     -> captures all folder errors 📁
     -> output: file_results ✅ & batch_failures ⛔
     -> passed down to the execute module

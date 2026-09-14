@@ -17,7 +17,7 @@ def extract_table(raw_file: Any) -> list[dict]:
 
     if not isinstance(raw_file, dict):
         logger.error("File is not a dictioanry")
-        raise KeyError("json payload must be dictionary")
+        raise TypeError("json payload must be dictionary")
 
     if raw_file["records"] is None:
         logger.error("Missing 'record' in the file")

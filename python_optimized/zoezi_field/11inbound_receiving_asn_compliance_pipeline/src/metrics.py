@@ -6,16 +6,8 @@ def pipeline_summary(file_results: list[dict], run_id: str) -> dict:
 
     total_files = len(file_results)
 
-    success_status = [
-        "completed with invalid & duplicates",
-        "completed with invalids",
-        "completed with duplicates",
-        "completed with no valid",
-        "success",
-    ]
-
     successful_files = sum(
-        1 for result in file_results if result["status"] in success_status
+        1 for result in file_results if result["execution_status"] == "success"
     )
     failed_files = total_files - successful_files
 
@@ -31,16 +23,18 @@ def pipeline_summary(file_results: list[dict], run_id: str) -> dict:
     else:
         pipeline_status = "FAILED"
 
-    tot_raw = sum(result.get("raw_count", 0) for result in file_results)
-    tot_valids = sum(result.get("valid_count", 0) for result in file_results)
-    tot_invalids = sum(result.get("invalid_count", 0) for result in file_results)
-    tot_duplicates = sum(result.get("duplicate_count", 0) for result in file_results)
-    tot_transformed = sum(result.get("transformed_count", 0) for result in file_results)
+    tot_raw = sum(result.get("raw_count") or 0 for result in file_results)
+    tot_valids = sum(result.get("valid_count") or 0 for result in file_results)
+    tot_invalids = sum(result.get("invalid_count") or 0 for result in file_results)
+    tot_duplicates = sum(result.get("duplicate_count") or 0 for result in file_results)
+    tot_transformed = sum(
+        result.get("transformed_count") or 0 for result in file_results
+    )
     tot_suppliers = sum(
-        result.get("supplier_digest_count", 0) for result in file_results
+        result.get("supplier_digest_count") or 0 for result in file_results
     )
     tot_warehouse = sum(
-        result.get("warehouse_digest_count", 0) for result in file_results
+        result.get("warehouse_digest_count") or 0 for result in file_results
     )
 
     return {

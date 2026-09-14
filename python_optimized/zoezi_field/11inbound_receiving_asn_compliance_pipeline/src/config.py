@@ -191,7 +191,8 @@ WAREHOUSE_DIGEST_COLUMNS = [
 FILE_METRICS_COLUMN = [
     "run_id",
     "file_name",
-    "status",
+    "execution_status",
+    "quality_status",
     "raw_count",
     "valid_count",
     "invalid_count",
@@ -201,6 +202,7 @@ FILE_METRICS_COLUMN = [
     "warehouse_digest_count",
     "error_type",
     "error_message",
+    "failed_stage",
     "duration",
 ]
 
