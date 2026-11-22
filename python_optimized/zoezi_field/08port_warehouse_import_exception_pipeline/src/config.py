@@ -15,9 +15,7 @@ def get_env_variable(VARIABLE_NAME):
     var_name = os.getenv(VARIABLE_NAME)
 
     if var_name is None or var_name.strip() == "":
-        raise ValueError(
-            f"⁉️ the variable {VARIABLE_NAME} is not found in .env.config ⚠️"
-        )
+        raise ValueError(f"the variable {VARIABLE_NAME} is not found in .env.config")
 
     return var_name
 

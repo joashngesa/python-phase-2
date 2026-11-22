@@ -145,3 +145,8 @@ def validate_table(event):
 
     elif not isinstance(customs_release_date, date):
         anomaly.append("customs_release_date must be valid date")
+
+    if anomaly:
+        return False, anomaly
+
+    return True, []
