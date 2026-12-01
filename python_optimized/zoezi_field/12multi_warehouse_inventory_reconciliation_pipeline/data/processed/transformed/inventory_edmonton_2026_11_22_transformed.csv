@@ -1,0 +1,14 @@
+reconciliation_id|warehouse_id|warehouse_city|sku|product_category|system_quantity|physical_quantity|unit_cost|reconciliation_date|counted_by|reconciliation_status|quality_variance|financial_variance|variance_percentage|reconciliation_result|risk _level
+REC-01-001|WH-EDM|Edmonton|SKU-0001|Electronics|0|15|19.99|2026-11-19|EMP-01-01|SUBMITTED|15|299.85|0|Surplus|
+REC-01-002|WH-EDM|Edmonton|SKU-0002|Food|50|47|42.50|2026-11-20|EMP-01-02|REVIEWED|-3|-127.50|-6.0|Shortage|
+REC-01-003|WH-EDM|Edmonton|SKU-0003|Automotive|100|107|8.75|2026-11-21|EMP-01-03|APPROVED|7|61.25|7.000000000000001|Surplus|
+REC-01-004|WH-EDM|Edmonton|SKU-0004|Health|120|105|109.95|2026-11-22|EMP-01-04|SUBMITTED|-15|-1649.25|-12.5|Shortage|
+REC-01-005|WH-EDM|Edmonton|SKU-0005|Household|200|200|4.20|2026-11-19|EMP-01-01|REVIEWED|0|0.00|0.0|Matched|
+REC-01-006|WH-EDM|Edmonton|SKU-0006|Electronics|80|92|50.00|2026-11-20|EMP-01-02|APPROVED|12|600.00|15.0|Surplus|
+REC-01-007|WH-EDM|Edmonton|SKU-0007|Food|150|148|149.99|2026-11-21|EMP-01-03|SUBMITTED|-2|-299.98|-1.3333333333333335|Shortage|
+REC-01-008|WH-EDM|Edmonton|SKU-0001|Automotive|40|40|19.99|2026-11-22|EMP-01-04|REVIEWED|0|0.00|0.0|Matched|
+REC-01-009|WH-EDM|Edmonton|SKU-0002|Health|90|82|42.50|2026-11-19|EMP-01-01|APPROVED|-8|-340.00|-8.88888888888889|Shortage|
+REC-01-010|WH-EDM|Edmonton|SKU-0003|Household|60|65|8.75|2026-11-20|EMP-01-02|SUBMITTED|5|43.75|8.333333333333332|Surplus|
+REC-01-011|WH-EDM|Edmonton|SKU-0004|Electronics|0|0|109.95|2026-11-21|EMP-01-03|REVIEWED|0|0.00|0|Matched|
+REC-01-012|WH-EDM|Edmonton|SKU-0005|Food|50|47|4.20|2026-11-22|EMP-01-04|APPROVED|-3|-12.60|-6.0|Shortage|
+REC-01-DUP01|WH-EDM|Edmonton|SKU-0002|Food|50|47|42.50|2026-11-20|EMP-AUDIT|REVIEWED|-3|-127.50|-6.0|Shortage|

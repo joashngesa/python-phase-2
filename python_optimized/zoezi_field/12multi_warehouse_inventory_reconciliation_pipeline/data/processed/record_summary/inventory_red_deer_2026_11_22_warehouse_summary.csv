@@ -1,0 +1,2 @@
+warehouse_id|warehouse_city|total_records|matched_count|shortage_count|surplus_count|total_shortage_value|total_surplus_value|net_financial_variance|high_risk_count
+WH-RDR|Red Deer|9|2|4|3|-3938.48|705.00|-3233.48|1

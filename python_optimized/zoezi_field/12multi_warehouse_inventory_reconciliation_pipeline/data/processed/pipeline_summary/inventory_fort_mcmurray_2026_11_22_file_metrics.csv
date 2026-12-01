@@ -1,0 +1,2 @@
+file_name|execution_status|raw_count|valid_count|invalid_count|transformed_count|warehouse_tbl_count|product_tbl_count|duration
+inventory_fort_mcmurray_2026_11_22.csv|completed with invalid|11|9|2|9|1|5|0.0011385869947844185

@@ -1,0 +1,3 @@
+reconciliation_id|warehouse_id|warehouse_city|sku|product_category|system_quantity|physical_quantity|unit_cost|reconciliation_date|counted_by|reconciliation_status|error_reasons
+REC-04-INV02|WH-LET|Lethbridge|SKU-BAD-04-02|Household|-10|200|4.20|2026-11-22|EMP-04-02|REVIEWED|system quantity is a non negative integer
+REC-04-INV03|WH-LET|Lethbridge|SKU-BAD-04-03|Electronics|80|92|NaN|2026-11-22|EMP-04-03|APPROVED|unit_cost must be a finite number

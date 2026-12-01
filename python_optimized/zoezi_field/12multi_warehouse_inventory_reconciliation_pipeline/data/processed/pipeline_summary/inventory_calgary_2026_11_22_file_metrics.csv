@@ -1,0 +1,2 @@
+file_name|execution_status|raw_count|valid_count|invalid_count|transformed_count|warehouse_tbl_count|product_tbl_count|duration
+inventory_calgary_2026_11_22.json|completed with invalid|12|10|2|10|1|5|0.003243254999688361

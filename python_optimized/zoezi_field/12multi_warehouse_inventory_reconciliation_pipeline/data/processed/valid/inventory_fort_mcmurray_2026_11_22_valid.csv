@@ -1,0 +1,10 @@
+reconciliation_id|warehouse_id|warehouse_city|sku|product_category|system_quantity|physical_quantity|unit_cost|reconciliation_date|counted_by|reconciliation_status
+REC-05-001|WH-FMM|Fort McMurray|SKU-0001|Household|200|200|4.20|2026-11-19|EMP-05-01|REVIEWED
+REC-05-002|WH-FMM|Fort McMurray|SKU-0002|Electronics|80|92|50.00|2026-11-20|EMP-05-02|APPROVED
+REC-05-003|WH-FMM|Fort McMurray|SKU-0003|Food|150|148|149.99|2026-11-21|EMP-05-03|SUBMITTED
+REC-05-004|WH-FMM|Fort McMurray|SKU-0004|Automotive|40|40|19.99|2026-11-22|EMP-05-04|REVIEWED
+REC-05-005|WH-FMM|Fort McMurray|SKU-0005|Health|90|82|42.50|2026-11-19|EMP-05-01|APPROVED
+REC-05-006|WH-FMM|Fort McMurray|SKU-0006|Household|60|65|8.75|2026-11-20|EMP-05-02|SUBMITTED
+REC-05-007|WH-FMM|Fort McMurray|SKU-0007|Electronics|0|0|109.95|2026-11-21|EMP-05-03|REVIEWED
+REC-05-008|WH-FMM|Fort McMurray|SKU-0001|Food|50|47|4.20|2026-11-22|EMP-05-04|APPROVED
+REC-05-DUP01|WH-FMM|Fort McMurray|SKU-0002|Electronics|80|92|50.00|2026-11-20|EMP-AUDIT|APPROVED

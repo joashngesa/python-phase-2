@@ -1,0 +1,6 @@
+product_category|total_valid_records|total_matched_records|total_shortage_records|total_surplus_records|net_financial_variance|high_risk_records
+Electronics|3|1|0|2|899.85|1
+Food|4|0|4|0|-567.58|0
+Automotive|2|1|0|1|61.25|0
+Health|2|0|2|0|-1989.25|0
+Household|2|1|0|1|43.75|0

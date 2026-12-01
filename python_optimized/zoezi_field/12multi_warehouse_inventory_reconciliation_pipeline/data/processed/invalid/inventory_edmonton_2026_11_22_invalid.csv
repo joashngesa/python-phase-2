@@ -1,0 +1,3 @@
+reconciliation_id|warehouse_id|warehouse_city|sku|product_category|system_quantity|physical_quantity|unit_cost|reconciliation_date|counted_by|reconciliation_status|error_reasons
+REC-01-INV01|WH-EDM|Edmonton||Electronics|0|0|19.99|2026-11-22|EMP-01-01|SUBMITTED|sku is is blank
+REC-01-INV02|WH-EDM|Edmonton|SKU-BAD-01-02|Food|50|-4|42.50|2026-11-22|EMP-01-02|REVIEWED|physical_quantity should be a non_negative integer

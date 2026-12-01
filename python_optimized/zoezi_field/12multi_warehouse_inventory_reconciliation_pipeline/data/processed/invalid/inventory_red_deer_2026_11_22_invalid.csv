@@ -1,0 +1,2 @@
+reconciliation_id|warehouse_id|warehouse_city|sku|product_category|system_quantity|physical_quantity|unit_cost|reconciliation_date|counted_by|reconciliation_status|error_reasons
+REC-03-INV01||Red Deer|SKU-BAD-03-01|Automotive|100|107|8.75|2026-11-22|EMP-03-01|APPROVED|warehouse_id is blank

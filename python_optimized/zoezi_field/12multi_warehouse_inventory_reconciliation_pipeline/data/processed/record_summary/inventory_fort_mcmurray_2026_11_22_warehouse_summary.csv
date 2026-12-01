@@ -1,0 +1,2 @@
+warehouse_id|warehouse_city|total_records|matched_count|shortage_count|surplus_count|total_shortage_value|total_surplus_value|net_financial_variance|high_risk_count
+WH-FMM|Fort McMurray|9|3|3|3|-652.58|1243.75|591.17|2

@@ -1,0 +1,2 @@
+file_name|execution_status|raw_count|valid_count|invalid_count|transformed_count|warehouse_tbl_count|product_tbl_count|duration
+inventory_edmonton_2026_11_22.csv|completed with invalid|15|13|2|13|1|5|0.00234538199583767

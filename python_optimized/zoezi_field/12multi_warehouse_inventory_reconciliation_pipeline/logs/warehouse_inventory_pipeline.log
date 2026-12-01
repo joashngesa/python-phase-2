@@ -1,0 +1,73 @@
+2026-12-01 00:29:S | DEBUG | __main__ | pipeline processing initiated | pipeline=multi_warehouse_inventory_reconciliation_pipeline
+2026-12-01 00:29:S | DEBUG | src.scan | Input scan completed | files_detected=6 | files=[PosixPath('/home/sheigh/engineering_hub/02data_engineering/python_supplychain_lab/python-phase-2/python_optimized/zoezi_field/12multi_warehouse_inventory_reconciliation_pipeline/data/raw/inventory_calgary_2026_11_22.json'), PosixPath('/home/sheigh/engineering_hub/02data_engineering/python_supplychain_lab/python-phase-2/python_optimized/zoezi_field/12multi_warehouse_inventory_reconciliation_pipeline/data/raw/inventory_corrupted_2026_11_22.json'), PosixPath('/home/sheigh/engineering_hub/02data_engineering/python_supplychain_lab/python-phase-2/python_optimized/zoezi_field/12multi_warehouse_inventory_reconciliation_pipeline/data/raw/inventory_edmonton_2026_11_22.csv'), PosixPath('/home/sheigh/engineering_hub/02data_engineering/python_supplychain_lab/python-phase-2/python_optimized/zoezi_field/12multi_warehouse_inventory_reconciliation_pipeline/data/raw/inventory_fort_mcmurray_2026_11_22.csv'), PosixPath('/home/sheigh/engineering_hub/02data_engineering/python_supplychain_lab/python-phase-2/python_optimized/zoezi_field/12multi_warehouse_inventory_reconciliation_pipeline/data/raw/inventory_lethbridge_2026_11_22.json'), PosixPath('/home/sheigh/engineering_hub/02data_engineering/python_supplychain_lab/python-phase-2/python_optimized/zoezi_field/12multi_warehouse_inventory_reconciliation_pipeline/data/raw/inventory_red_deer_2026_11_22.csv')]
+2026-12-01 00:29:S | INFO | src.process | batch processing initiated | total_files=6 | 
+2026-12-01 00:29:S | DEBUG | src.process | file processing initiated | file=inventory_calgary_2026_11_22.json
+2026-12-01 00:29:S | INFO | src.read | file extraction initiated | file=inventory_calgary_2026_11_22.json
+2026-12-01 00:29:S | DEBUG | src.convert | conversion initiated | record_count=12
+2026-12-01 00:29:S | INFO | src.convert | conversion completed
+2026-12-01 00:29:S | INFO | src.valid_invalid | validation initiated | total_converted_records=12
+2026-12-01 00:29:S | INFO | src.valid_invalid | validation completed | valid_count=10 | invalid_count=2
+2026-12-01 00:29:S | INFO | src.transform | transformation initiated | 
+2026-12-01 00:29:S | INFO | src.transform | Transformation completed | transformed_count=10
+2026-12-01 00:29:S | DEBUG | src.process | file processing completed | file=inventory_calgary_2026_11_22.json | raw_count=12 | valid_count=10 | invalid_count=2 | transformed_count=10 | warehouse_count=1 | product_count=5 | duration=0.003
+2026-12-01 00:29:S | DEBUG | src.process | file processing initiated | file=inventory_corrupted_2026_11_22.json
+2026-12-01 00:29:S | INFO | src.read | file extraction initiated | file=inventory_corrupted_2026_11_22.json
+2026-12-01 00:29:S | ERROR | src.process | file processing failed | file=inventory_corrupted_2026_11_22.json | status=JSON parsing error | error=JSONDecodeError |duration_seconds=0.000
+Traceback (most recent call last):
+  File "/home/sheigh/engineering_hub/02data_engineering/python_supplychain_lab/python-phase-2/python_optimized/zoezi_field/12multi_warehouse_inventory_reconciliation_pipeline/src/process.py", line 77, in process_one_file
+    data = extract_tbl(raw)
+  File "/home/sheigh/engineering_hub/02data_engineering/python_supplychain_lab/python-phase-2/python_optimized/zoezi_field/12multi_warehouse_inventory_reconciliation_pipeline/src/read.py", line 15, in extract_tbl
+    table = json.load(file)
+  File "/usr/lib/python3.14/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 3 column 1 (char 71)
+2026-12-01 00:29:S | DEBUG | src.process | file processing initiated | file=inventory_edmonton_2026_11_22.csv
+2026-12-01 00:29:S | INFO | src.read | file extraction initiated | file=inventory_edmonton_2026_11_22.csv
+2026-12-01 00:29:S | DEBUG | src.convert | conversion initiated | record_count=15
+2026-12-01 00:29:S | INFO | src.convert | conversion completed
+2026-12-01 00:29:S | INFO | src.valid_invalid | validation initiated | total_converted_records=15
+2026-12-01 00:29:S | INFO | src.valid_invalid | validation completed | valid_count=13 | invalid_count=2
+2026-12-01 00:29:S | INFO | src.transform | transformation initiated | 
+2026-12-01 00:29:S | INFO | src.transform | Transformation completed | transformed_count=13
+2026-12-01 00:29:S | DEBUG | src.process | file processing completed | file=inventory_edmonton_2026_11_22.csv | raw_count=15 | valid_count=13 | invalid_count=2 | transformed_count=13 | warehouse_count=1 | product_count=5 | duration=0.002
+2026-12-01 00:29:S | DEBUG | src.process | file processing initiated | file=inventory_fort_mcmurray_2026_11_22.csv
+2026-12-01 00:29:S | INFO | src.read | file extraction initiated | file=inventory_fort_mcmurray_2026_11_22.csv
+2026-12-01 00:29:S | DEBUG | src.convert | conversion initiated | record_count=11
+2026-12-01 00:29:S | INFO | src.convert | conversion completed
+2026-12-01 00:29:S | INFO | src.valid_invalid | validation initiated | total_converted_records=11
+2026-12-01 00:29:S | INFO | src.valid_invalid | validation completed | valid_count=9 | invalid_count=2
+2026-12-01 00:29:S | INFO | src.transform | transformation initiated | 
+2026-12-01 00:29:S | INFO | src.transform | Transformation completed | transformed_count=9
+2026-12-01 00:29:S | DEBUG | src.process | file processing completed | file=inventory_fort_mcmurray_2026_11_22.csv | raw_count=11 | valid_count=9 | invalid_count=2 | transformed_count=9 | warehouse_count=1 | product_count=5 | duration=0.001
+2026-12-01 00:29:S | DEBUG | src.process | file processing initiated | file=inventory_lethbridge_2026_11_22.json
+2026-12-01 00:29:S | INFO | src.read | file extraction initiated | file=inventory_lethbridge_2026_11_22.json
+2026-12-01 00:29:S | DEBUG | src.convert | conversion initiated | record_count=14
+2026-12-01 00:29:S | INFO | src.convert | conversion completed
+2026-12-01 00:29:S | INFO | src.valid_invalid | validation initiated | total_converted_records=14
+2026-12-01 00:29:S | INFO | src.valid_invalid | validation completed | valid_count=12 | invalid_count=2
+2026-12-01 00:29:S | INFO | src.transform | transformation initiated | 
+2026-12-01 00:29:S | INFO | src.transform | Transformation completed | transformed_count=12
+2026-12-01 00:29:S | DEBUG | src.process | file processing completed | file=inventory_lethbridge_2026_11_22.json | raw_count=14 | valid_count=12 | invalid_count=2 | transformed_count=12 | warehouse_count=1 | product_count=5 | duration=0.001
+2026-12-01 00:29:S | DEBUG | src.process | file processing initiated | file=inventory_red_deer_2026_11_22.csv
+2026-12-01 00:29:S | INFO | src.read | file extraction initiated | file=inventory_red_deer_2026_11_22.csv
+2026-12-01 00:29:S | DEBUG | src.convert | conversion initiated | record_count=10
+2026-12-01 00:29:S | INFO | src.convert | conversion completed
+2026-12-01 00:29:S | INFO | src.valid_invalid | validation initiated | total_converted_records=10
+2026-12-01 00:29:S | INFO | src.valid_invalid | validation completed | valid_count=9 | invalid_count=1
+2026-12-01 00:29:S | INFO | src.transform | transformation initiated | 
+2026-12-01 00:29:S | INFO | src.transform | Transformation completed | transformed_count=9
+2026-12-01 00:29:S | DEBUG | src.process | file processing completed | file=inventory_red_deer_2026_11_22.csv | raw_count=10 | valid_count=9 | invalid_count=1 | transformed_count=9 | warehouse_count=1 | product_count=5 | duration=0.001
+2026-12-01 00:29:S | INFO | src.process | Batch process completed | total_files=6 | batch_duration=0
+2026-12-01 00:29:S | DEBUG | __main__ | pipeline processing completed | pipeline=multi_warehouse_inventory_reconciliation_pipeline | status=PARTIAL SUCCESS

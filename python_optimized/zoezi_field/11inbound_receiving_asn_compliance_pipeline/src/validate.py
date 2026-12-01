@@ -40,7 +40,7 @@ def validate_data(procure):
         reason.append("receipt_id should be string")
 
     elif receipt_id.strip() == "":
-        reason.append(f"receipt_id should be blank")
+        reason.append(f"receipt_id is blank")
 
     # purchase_order_id validation
     purchase_order_id = procure.get("purchase_order_id")

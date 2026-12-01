@@ -1,0 +1,11 @@
+reconciliation_id|warehouse_id|warehouse_city|sku|product_category|system_quantity|physical_quantity|unit_cost|reconciliation_date|counted_by|reconciliation_status|quality_variance|financial_variance|variance_percentage|reconciliation_result|risk _level
+REC-02-001|WH-CGY|Calgary|SKU-0001|Food|50|47|42.50|2026-11-19|EMP-02-01|REVIEWED|-3|-127.50|-6.0|Shortage|
+REC-02-002|WH-CGY|Calgary|SKU-0002|Automotive|100|107|8.75|2026-11-20|EMP-02-02|APPROVED|7|61.25|7.000000000000001|Surplus|
+REC-02-003|WH-CGY|Calgary|SKU-0003|Health|120|105|109.95|2026-11-21|EMP-02-03|SUBMITTED|-15|-1649.25|-12.5|Shortage|
+REC-02-004|WH-CGY|Calgary|SKU-0004|Household|200|200|4.20|2026-11-22|EMP-02-04|REVIEWED|0|0.00|0.0|Matched|
+REC-02-005|WH-CGY|Calgary|SKU-0005|Electronics|80|92|50.00|2026-11-19|EMP-02-01|APPROVED|12|600.00|15.0|Surplus|
+REC-02-006|WH-CGY|Calgary|SKU-0006|Food|150|148|149.99|2026-11-20|EMP-02-02|SUBMITTED|-2|-299.98|-1.3333333333333335|Shortage|
+REC-02-007|WH-CGY|Calgary|SKU-0007|Automotive|40|40|19.99|2026-11-21|EMP-02-03|REVIEWED|0|0.00|0.0|Matched|
+REC-02-008|WH-CGY|Calgary|SKU-0001|Health|90|82|42.50|2026-11-22|EMP-02-04|APPROVED|-8|-340.00|-8.88888888888889|Shortage|
+REC-02-009|WH-CGY|Calgary|SKU-0002|Household|60|65|8.75|2026-11-19|EMP-02-01|SUBMITTED|5|43.75|8.333333333333332|Surplus|
+REC-02-DUP01|WH-CGY|Calgary|SKU-0002|Automotive|100|107|8.75|2026-11-20|EMP-AUDIT|APPROVED|7|61.25|7.000000000000001|Surplus|

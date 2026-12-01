@@ -1,0 +1,3 @@
+reconciliation_id|warehouse_id|warehouse_city|sku|product_category|system_quantity|physical_quantity|unit_cost|reconciliation_date|counted_by|reconciliation_status|error_reasons
+REC-02-INV01|WH-CGY|Calgary|SKU-BAD-02-01|Food|50|47|unknown|2026-11-22|EMP-02-01|REVIEWED|unit_cost should be in decimal format
+REC-02-INV02|WH-CGY|Calgary|SKU-BAD-02-02|Automotive|100|107|8.75|2026-02-30|EMP-02-02|APPROVED|reconciliation_date should be iso valid date

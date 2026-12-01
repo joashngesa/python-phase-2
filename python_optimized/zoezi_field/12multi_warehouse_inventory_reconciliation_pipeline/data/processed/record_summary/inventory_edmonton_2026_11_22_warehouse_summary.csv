@@ -1,0 +1,2 @@
+warehouse_id|warehouse_city|total_records|matched_count|shortage_count|surplus_count|total_shortage_value|total_surplus_value|net_financial_variance|high_risk_count
+WH-EDM|Edmonton|13|3|6|4|-2556.83|1004.85|-1551.98|1
