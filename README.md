@@ -13,11 +13,9 @@ However, each project or pipeline has its own project pipeline set up.
 * [X] directory scanning
 * [X] batch file processing
 * [X] logging & observability basics
-* [ ] error resilient scripts
-* [ ] command line python execution
-* [ ] intro to pandas
-* [ ] building mini ETL scripts
-* [ ] explore different ranges of datasets
+* [X] error resilient scripts
+* [X] command line python execution
+* [X] intro to pandas
 
 ## Expected outcome
 

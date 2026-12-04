@@ -111,13 +111,15 @@ scan_folder()
 
 │										▼
 
-│								build_success_file_metrics()
+│				┌		─		─		┴		─		─		┐
 
-│										│
+│				▼												▼
+
+│	build_success_file_metrics()					build_failed_file_metrics()
+
+│				└	     ─		─		┬		─		─		┘
 
 │										▼
-
-│								build_failed_file_metrics()
 
 │										▼
 
@@ -152,7 +154,6 @@ scan_folder()
 										│	runs the main (execute) function
 
 									print & write final report
-
 
 ## Orchestration levels
 
@@ -204,7 +205,6 @@ holds the variables used in the pipeline
 ``log_config.py``
 
 Orchestrates the pipeline logs
-
 
 ### CLI modules
 
